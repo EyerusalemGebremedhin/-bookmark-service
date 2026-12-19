@@ -56,6 +56,8 @@ class BookmarkCreate(BookmarkBase):
             raise ValueError("must be a string")
         if not value.strip():
             raise ValueError("must not be empty")
+        if any(ch in value for ch in ("\x00", "\r", "\n", "\t")):
+            raise ValueError("must not contain control characters")
         if len(value) > MAX_URL_LENGTH:
             raise ValueError(f"must be at most {MAX_URL_LENGTH} characters")
         try:
