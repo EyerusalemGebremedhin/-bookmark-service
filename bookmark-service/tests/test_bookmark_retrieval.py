@@ -1,6 +1,3 @@
-"""Tests for listing and retrieving bookmarks, including caller isolation."""
-
-
 def test_list_empty_for_new_user(client):
     response = client.get("/bookmarks", headers={"X-User-Id": "u1"})
     assert response.status_code == 200

@@ -1,5 +1,3 @@
-"""Bookmark model."""
-
 from datetime import datetime, timezone
 
 from sqlalchemy import DateTime, Integer, String, UniqueConstraint

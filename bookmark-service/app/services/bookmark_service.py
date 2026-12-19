@@ -1,5 +1,3 @@
-"""Bookmark service (business logic)."""
-
 from sqlalchemy.exc import IntegrityError
 
 from app.models.bookmark import Bookmark
@@ -8,8 +6,6 @@ from app.schemas.bookmark import BookmarkCreate
 
 
 class DuplicateBookmarkError(Exception):
-    """Raised when the caller already has a bookmark with the same normalized URL."""
-
     def __init__(self, existing: Bookmark) -> None:
         self.existing = existing
         super().__init__("duplicate bookmark")
@@ -26,7 +22,6 @@ class BookmarkService:
         try:
             bookmark = self.repository.create(payload, user_id)
         except IntegrityError:
-            # Lost a race: another request inserted the same caller+URL first.
             existing = self.repository.find_duplicate(user_id, payload.url)
             if existing is None:
                 raise

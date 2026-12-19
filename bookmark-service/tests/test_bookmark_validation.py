@@ -1,5 +1,3 @@
-"""Tests for request validation (must all be HTTP 400 with a named field)."""
-
 import pytest
 
 

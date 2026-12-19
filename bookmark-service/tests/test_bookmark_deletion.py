@@ -1,6 +1,3 @@
-"""Tests for deletion, including caller isolation."""
-
-
 def test_delete_existing_bookmark(client):
     created = client.post(
         "/bookmarks", headers={"X-User-Id": "u1"}, json={"url": "https://example.com/a"}

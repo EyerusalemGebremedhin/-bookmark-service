@@ -1,5 +1,3 @@
-"""Bookmark API router."""
-
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, Response, status
