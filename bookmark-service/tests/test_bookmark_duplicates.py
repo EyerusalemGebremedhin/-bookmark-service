@@ -1,5 +1,3 @@
-"""Tests for duplicate prevention and normalization."""
-
 from app.database import SessionLocal
 from app.models.bookmark import Bookmark
 

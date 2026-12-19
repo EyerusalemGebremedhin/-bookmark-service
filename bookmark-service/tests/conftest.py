@@ -1,5 +1,3 @@
-"""Shared pytest fixtures: clean in-memory-ish SQLite database per test."""
-
 import pytest
 from fastapi.testclient import TestClient
 

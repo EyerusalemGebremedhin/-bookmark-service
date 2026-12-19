@@ -1,5 +1,3 @@
-"""Bookmark schemas with strict validation."""
-
 import re
 from datetime import datetime
 from typing import Annotated
@@ -12,7 +10,6 @@ _SCHEME_RE = re.compile(r"^(?P<scheme>https?)://(?P<rest>.*)$", re.IGNORECASE)
 
 
 def normalize_url(url: str) -> str:
-    """Normalize surrounding whitespace, scheme, and host; preserve path/query/fragment case."""
     trimmed = url.strip()
     lowered = trimmed.lower()
     if lowered.startswith("https://"):

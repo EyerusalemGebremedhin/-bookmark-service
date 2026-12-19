@@ -1,5 +1,3 @@
-"""SQLAlchemy database setup (SQLite by default)."""
-
 from collections.abc import Generator
 
 from sqlalchemy import create_engine
@@ -28,7 +26,7 @@ def get_db() -> Generator[Session, None, None]:
 
 
 def create_tables() -> None:
-    from app.models import bookmark as _bookmark_model  # noqa: F401  (register the table)
+    from app.models import bookmark as _bookmark_model  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
 
